@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>enderman.live</title>
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    height:100vh;
+    font-family:system-ui, -apple-system, sans-serif;
+    background:#000;
+    color:#eee;
+    overflow:hidden;
+  }
+
+  /* PORTAL BACKGROUND */
+  .portal{
+    position:fixed;
+    inset:0;
+    background: radial-gradient(circle at center, #2e1065 0%, #000 70%);
+    animation: swirl 18s linear infinite;
+    z-index:0;
+  }
+
+  @keyframes swirl{
+    0%{filter:hue-rotate(0deg) blur(20px)}
+    50%{filter:hue-rotate(40deg) blur(25px)}
+    100%{filter:hue-rotate(0deg) blur(20px)}
+  }
+
+  /* FLOATING PARTICLES */
+  .particles::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(#a855f7 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:.15;
+    animation: drift 20s linear infinite;
+  }
+
+  @keyframes drift{
+    from{transform:translateY(0)}
+    to{transform:translateY(-40px)}
+  }
+
+  /* MAIN CONTENT */
+  .container{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+  }
+
+  .content{
+    text-align:center;
+    max-width:520px;
+    width:100%;
+    backdrop-filter: blur(10px);
+  }
+
+  .avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:3px solid #a855f7;
+    box-shadow:0 0 25px #a855f7;
+    margin-bottom:1.2rem;
+  }
+
+  h1{
+    font-size:2rem;
+    color:#c084fc;
+    text-shadow:0 0 20px #9333ea;
+  }
+
+  .tagline{
+    font-size:.85rem;
+    color:#c4b5fd;
+    margin-top:.3rem;
+    margin-bottom:2rem;
+    opacity:.8;
+  }
+
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:.8rem;
+  }
+
+  .link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    padding:1rem;
+    border-radius:12px;
+    background:rgba(40,0,80,.5);
+    border:1px solid rgba(168,85,247,.3);
+    color:#eee;
+    text-decoration:none;
+    font-size:.95rem;
+    transition:.25s ease;
+  }
+
+  .link:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 0 20px rgba(168,85,247,.6);
+  }
+
+  .link svg{
+    width:18px;
+    height:18px;
+  }
+
+  /* BRAND HOVERS */
+  .youtube:hover{background:#ff000020;border-color:#ff0000}
+  .twitch:hover{background:#9146ff20;border-color:#9146ff}
+  .twitter:hover{background:#ffffff20;border-color:#fff}
+
+  /* MOBILE */
+  @media(max-width:480px){
+    h1{font-size:1.6rem}
+    .avatar{width:90px;height:90px}
+  }
+</style>
+</head>
+
+<body>
+<div class="portal particles"></div>
+
+<div class="container">
+  <div class="content">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/215781699?v=4" />
+
+    <h1>enderman.live</h1>
+    <div class="tagline">you are being watched</div>
+
+    <div class="links">
+      <a class="link youtube" href="https://youtube.com/@enderman4096" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.8ZM9.6 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        YouTube
+      </a>
+
+      <a class="link twitch" href="https://twitch.tv/enderman4096" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 2 1 6v14h5v3l3-3h4l6-6V2H3Zm14 11-3 3h-4l-2 2v-2H4V4h13v9ZM14 6h2v5h-2V6Zm-4 0h2v5h-2V6Z"/></svg>
+        Twitch
+      </a>
+
+      <a class="link twitter" href="https://x.com/enderman4096" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7.1L4.5 22H1.4l8.1-9.3L1 2h7l4.9 6.5L18.9 2Zm-2.4 18h1.9L7.4 4H5.4l11.1 16Z"/></svg>
+        X
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
